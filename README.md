@@ -98,8 +98,3 @@ Después abra el URL que indique Vite (normalmente `http://localhost:5173`).
 - `requirements.txt` — dependencias Python.
 - `promoscript-ide (2)/promoscript-ide/package.json` — configuración del editor web.
 
-## Consejos
-
-- Edita `input.promo` para probar nuevas campañas y descuentos.
-- Si actualizas la gramática, revisa `promo.tx` primero.
-- El IDE puede integrarse con `dsl_api.py` para ejecutar código DSL desde el navegador.
