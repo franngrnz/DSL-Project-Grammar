@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Node.js dependencies and caches
+node_modules/
+.npm-cache/
+**/.npm-cache/
+
+# Build outputs
+dist/
+build/
+**/dist/
+**/build/
+
+# Editor
+.vscode/
+
+# Logs and temp files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

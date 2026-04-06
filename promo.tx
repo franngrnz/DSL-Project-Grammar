@@ -1,0 +1,56 @@
+Model:
+    products*=Product
+    calendars*=Calendar
+;
+
+Product:
+    'create' 'product' name=ID 'with'
+        'name' '=' displayName=STRING
+        'and' 'category' '=' category=STRING
+        'and' 'basePrice' '=' basePrice=FLOAT
+;
+
+Calendar:
+    'create' 'Calendar' 'with' 'id' id=INT 'and' 'year' year=INT '{'
+        campaigns+=Campaign
+    '}'
+;
+
+Campaign:
+    'create' 'campaign' name=STRING 'with' 'id' id=INT
+        ('and' 'description' '=' description=STRING)?
+    '{'
+        discounts+=Discount
+    '}'
+;
+
+Discount:
+    'Apply' 'discount' 'with' 'id' id=INT
+        'type' '=' type=DiscountType
+        'value' '=' value=FLOAT
+        'active' '=' active=Boolean
+        ('description' '=' description=STRING)?
+        vigencias+=Vigencia
+        products+=ProductRef
+;
+
+Vigencia:
+    'valid' 'from' 'start' '=' start=STRING 'to' 'end' '=' end=STRING
+        ('recurrence' ':' recurrence=Recurrence)?
+;
+
+ProductRef:
+    'for' 'product' (product=[Product|ID] | product=STRING)
+;
+
+DiscountType:
+    'percentage' | 'fixed_amount' | 'fixed'
+;
+
+Recurrence:
+    'daily' | 'weekly' | 'biweekly' | 'monthly' | 'annually'
+;
+
+Boolean:
+    'true' | 'false'
+;

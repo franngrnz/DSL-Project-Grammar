@@ -1,0 +1,27 @@
+create product sofa with
+    name = "Sofa"
+    and category = "Living Room"
+    and basePrice = 500.0
+
+create product bed with
+    name = "Bed"
+    and category = "Bedroom"
+    and basePrice = 800.0
+
+create product cupboard with
+    name = "Cupboard"
+    and category = "Storage"
+    and basePrice = 300.0
+
+create Calendar with id 1 and year 2026 {
+    create campaign "Especial Dia de la Madre" with id 70 {
+        Apply discount with id 2
+            type = percentage
+            value = 30.0
+            active = true
+            valid from start = "2026-03-15" to end = "2026-04-07"
+            for product sofa
+            for product bed
+            for product cupboard
+    }
+}
